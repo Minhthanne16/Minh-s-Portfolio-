@@ -51,6 +51,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 hamburger.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
             });
         });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navbar.contains(e.target) && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                hamburger.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+            }
+        });
     }
 
     // 3. Theme Toggle (Dark / Light Mode)
