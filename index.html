@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Developer Portfolio | Nguyễn Văn A</title>
+    <meta name="description" content="Portfolio cá nhân của Nguyễn Văn A - Lập trình viên Software Engineer / Fullstack Developer.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Glow Effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-code">&lt;</span>Dev<span class="highlight">Portfolio</span><span class="logo-code">/&gt;</span>
+            </a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#hero" class="nav-link active">Trang chủ</a></li>
+                <li><a href="#about" class="nav-link">Giới thiệu</a></li>
+                <li><a href="#skills" class="nav-link">Kỹ năng</a></li>
+                <li><a href="#projects" class="nav-link">Dự án</a></li>
+                <li><a href="#timeline" class="nav-link">Lộ trình</a></li>
+                <li><a href="#contact" class="nav-link">Liên hệ</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Đổi giao diện">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+                <a href="#contact" class="btn btn-sm btn-primary hide-mobile">Tuyển dụng tôi</a>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="pulse-dot"></span> Đang sẵn sàng cho công việc mới
+                </div>
+                <h1 class="hero-title">
+                    Xin chào, tôi là <br>
+                    <span class="gradient-text">Nguyễn Văn A</span>
+                </h1>
+                <h2 class="hero-subtitle">
+                    <span id="typing-text">Software Engineer & Fullstack Developer</span>
+                </h2>
+                <p class="hero-description">
+                    Sinh viên năm cuối / Lập trình viên IT đam mê xây dựng các sản phẩm web hiệu năng cao, giao diện tối ưu trải nghiệm người dùng (UX/UI) và kiến trúc hệ thống vững chắc.
+                </p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fa-solid fa-code"></i> Xem Dự Án
+                    </a>
+                    <a href="assets/CV_NguyenVanA.pdf" download class="btn btn-secondary">
+                        <i class="fa-solid fa-file-arrow-down"></i> Tải CV (PDF)
+                    </a>
+                </div>
+                <div class="hero-socials">
+                    <span class="social-label">Kết nối với tôi:</span>
+                    <a href="https://github.com" target="_blank" aria-label="GitHub" class="social-icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:contact@domain.com" aria-label="Email" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook" class="social-icon"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="hero-avatar-wrapper">
+                <div class="avatar-card glass-card">
+                    <div class="code-window">
+                        <div class="window-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="window-title">developer.json</span>
+                        </div>
+                        <pre class="code-body"><code>{
+  <span class="json-key">"name"</span>: <span class="json-str">"Nguyễn Văn A"</span>,
+  <span class="json-key">"role"</span>: <span class="json-str">"Fullstack Developer"</span>,
+  <span class="json-key">"education"</span>: <span class="json-str">"Đại học Công Nghệ - ĐHQGHN"</span>,
+  <span class="json-key">"skills"</span>: [<span class="json-str">"JavaScript"</span>, <span class="json-str">"React"</span>, <span class="json-str">"Node.js"</span>, <span class="json-str">"Python"</span>],
+  <span class="json-key">"status"</span>: <span class="json-str">"Ready for Work 🚀"</span>
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="sub-title">Tổng quan</span>
+                <h2>Về Bản Thân</h2>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-card glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>Học Vấn & Định Hướng</h3>
+                    <p>Tôi theo đuổi ngành Công nghệ thông tin với mong muốn trở thành một Software Engineer chuyên nghiệp. Tôi chú trọng vào tư duy giải quyết vấn đề, viết code sạch (Clean Code) và học hỏi các công nghệ mới nhất.</p>
+                </div>
+
+                <div class="about-card glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Thực Hành Dự Án</h3>
+                    <p>Đã hoàn thành nhiều dự án cá nhân & bài tập lớn từ Web Dashboard, Hệ thống RESTful API cho đến ứng dụng tích hợp AI. Luôn tuân thủ quy trình Git Workflow và Clean Architecture.</p>
+                </div>
+
+                <div class="about-card glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>Mục Tiêu Sự Nghiệp</h3>
+                    <p>Trong 1-2 năm tới, tôi hướng tới vị trí Lập trình viên chính thức, tham gia phát triển các sản phẩm quy mô lớn và đóng góp giá trị thực tế cho doanh nghiệp.</p>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar glass-card">
+                <div class="stat-item">
+                    <h3 class="stat-num" data-target="15">15+</h3>
+                    <p class="stat-desc">Dự án hoàn thành</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-num" data-target="500">500+</h3>
+                    <p class="stat-desc">Commits trên GitHub</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-num" data-target="100">100%</h3>
+                    <p class="stat-desc">Đam mê công nghệ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="sub-title">Công nghệ sử dụng</span>
+                <h2>Kỹ Năng Lập Trình</h2>
+            </div>
+
+            <div class="skills-wrapper">
+                <div class="skill-category glass-card">
+                    <h3 class="category-title"><i class="fa-solid fa-code text-cyan"></i> Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+                        <span class="tag"><i class="fa-brands fa-css3-alt"></i> CSS3 / SCSS</span>
+                        <span class="tag"><i class="fa-brands fa-square-js"></i> JavaScript (ES6+)</span>
+                        <span class="tag"><i class="fa-brands fa-react"></i> React.js</span>
+                        <span class="tag"><i class="fa-solid fa-n"></i> Next.js</span>
+                        <span class="tag"><i class="fa-solid fa-wind"></i> Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <div class="skill-category glass-card">
+                    <h3 class="category-title"><i class="fa-solid fa-server text-purple"></i> Backend & Database</h3>
+                    <div class="skill-tags">
+                        <span class="tag"><i class="fa-brands fa-node-js"></i> Node.js</span>
+                        <span class="tag"><i class="fa-solid fa-square-code"></i> Express.js</span>
+                        <span class="tag"><i class="fa-brands fa-python"></i> Python</span>
+                        <span class="tag"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+                        <span class="tag"><i class="fa-solid fa-leaf"></i> MongoDB</span>
+                        <span class="tag"><i class="fa-solid fa-gears"></i> RESTful API</span>
+                    </div>
+                </div>
+
+                <div class="skill-category glass-card">
+                    <h3 class="category-title"><i class="fa-solid fa-screwdriver-wrench text-amber"></i> DevOps & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="tag"><i class="fa-brands fa-git-alt"></i> Git / GitHub</span>
+                        <span class="tag"><i class="fa-brands fa-docker"></i> Docker</span>
+                        <span class="tag"><i class="fa-solid fa-triangle-exclamation"></i> Postman</span>
+                        <span class="tag"><i class="fa-solid fa-cloud-arrow-up"></i> Vercel</span>
+                        <span class="tag"><i class="fa-brands fa-linux"></i> Linux</span>
+                        <span class="tag"><i class="fa-solid fa-terminal"></i> VS Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="sub-title">Sản phẩm thực tế</span>
+                <h2>Dự Án Nổi Bật</h2>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">Tất cả</button>
+                <button class="filter-btn" data-filter="web">Web Application</button>
+                <button class="filter-btn" data-filter="ai">AI / Tools</button>
+                <button class="filter-btn" data-filter="backend">Backend API</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project Card 1 -->
+                <div class="project-card glass-card" data-category="web">
+                    <div class="project-img-wrapper">
+                        <img src="assets/project1.jpg" alt="DevPulse Dashboard" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="https://github.com" target="_blank" class="icon-btn" title="GitHub Source"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://vercel.com" target="_blank" class="icon-btn" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-cat">Fullstack Web App</span>
+                        <h3 class="project-title">DevPulse - Developer Activity Analytics</h3>
+                        <p class="project-desc">Bảng điều khiển theo dõi tiến độ dự án, lượng commit và chỉ số hệ thống theo thời gian thực dành cho lập trình viên.</p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>Chart.js</span>
+                            <span>Vercel</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com" target="_blank" class="link-btn"><i class="fa-brands fa-github"></i> Code</a>
+                            <a href="https://vercel.com" target="_blank" class="link-btn primary"><i class="fa-solid fa-eye"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card glass-card" data-category="ai">
+                    <div class="project-img-wrapper">
+                        <img src="assets/project2.jpg" alt="Synapse AI Assistant" loading="lazy">
+                        <div class="project-overlay">
+                            <a href="https://github.com" target="_blank" class="icon-btn" title="GitHub Source"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://vercel.com" target="_blank" class="icon-btn" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-cat">AI / Next.js Tool</span>
+                        <h3 class="project-title">Synapse AI - Workspace Lập Trình</h3>
+                        <p class="project-desc">Ứng dụng hỗ trợ viết code và tối ưu hóa hàm tự động tích hợp mô hình ngôn ngữ lớn (LLM API) giao diện Glassmorphism.</p>
+                        <div class="project-tech">
+                            <span>Next.js</span>
+                            <span>TypeScript</span>
+                            <span>OpenAI API</span>
+                            <span>Tailwind</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com" target="_blank" class="link-btn"><i class="fa-brands fa-github"></i> Code</a>
+                            <a href="https://vercel.com" target="_blank" class="link-btn primary"><i class="fa-solid fa-eye"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card glass-card" data-category="backend">
+                    <div class="project-img-wrapper mock-code-bg">
+                        <div class="mock-code-content">
+                            <span class="code-line"><span class="k">const</span> express = require(<span class="s">'express'</span>);</span>
+                            <span class="code-line"><span class="k">const</span> app = express();</span>
+                            <span class="code-line">app.use(<span class="s">'/api/v1/courses'</span>, courseRouter);</span>
+                            <span class="code-line"><span class="c">// Secure JWT Auth Middleware</span></span>
+                            <span class="code-line">app.listen(<span class="n">5000</span>, () => console.log(<span class="s">'REST API Running'</span>));</span>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="https://github.com" target="_blank" class="icon-btn" title="GitHub Source"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-cat">Backend REST API</span>
+                        <h3 class="project-title">EduCloud - Course Management API</h3>
+                        <p class="project-desc">Hệ thống API quản lý khóa học trực tuyến với xác thực JWT, phân quyền Role-based, tối ưu truy vấn MongoDB và Dockerized.</p>
+                        <div class="project-tech">
+                            <span>Node.js</span>
+                            <span>Express</span>
+                            <span>MongoDB</span>
+                            <span>Docker</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com" target="_blank" class="link-btn"><i class="fa-brands fa-github"></i> Source Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline / Education Section -->
+    <section class="section timeline-section" id="timeline">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="sub-title">Quá trình phát triển</span>
+                <h2>Học Vấn & Lộ Trình</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content glass-card">
+                        <span class="date">2023 - Hiện tại</span>
+                        <h3>Đại Học Công Nghệ - ĐHQGHN</h3>
+                        <h4>Chuyên ngành: Công nghệ Thông tin</h4>
+                        <p>Tích lũy nền tảng vững chắc về Cấu trúc dữ liệu & Giải thuật, Hệ điều hành, Mạng máy tính và Cơ sở dữ liệu. GPA: 3.2/4.0.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content glass-card">
+                        <span class="date">2024</span>
+                        <h3>Chứng chỉ Lập trình Web Fullstack</h3>
+                        <h4>FreeCodeCamp & Udemy Certification</h4>
+                        <p>Hoàn thành chuỗi khóa học Fullstack Web Development (HTML/CSS, JavaScript ES6+, React, Node.js, REST API).</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content glass-card">
+                        <span class="date">2025</span>
+                        <h3>Xây dựng 5+ Dự án Cá Nhân & Deploy Vercel</h3>
+                        <h4>Thực hành thực tế</h4>
+                        <p>Tối ưu hóa các dự án thực tế, đưa lên GitHub và triển khai CI/CD tự động thông qua nền tảng Vercel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="sub-title">Kết nối</span>
+                <h2>Liên Hệ Với Tôi</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-card glass-card">
+                        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p id="email-text">nguyenvana.dev@email.com</p>
+                            <button class="btn-copy" id="copy-email-btn"><i class="fa-regular fa-copy"></i> Sao chép</button>
+                        </div>
+                    </div>
+
+                    <div class="info-card glass-card">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h4>Địa điểm</h4>
+                            <p>Hà Nội, Việt Nam (Sẵn sàng làm Remote / Hybrid)</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card glass-card">
+                        <div class="info-icon"><i class="fa-brands fa-github"></i></div>
+                        <div>
+                            <h4>GitHub</h4>
+                            <a href="https://github.com" target="_blank" class="info-link">github.com/nguyenvana-dev</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form class="contact-form glass-card" id="contact-form">
+                    <h3>Gửi tin nhắn trực tiếp</h3>
+                    <div class="form-group">
+                        <label for="name">Họ và tên</label>
+                        <input type="text" id="name" required placeholder="Nhập tên của bạn...">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email liên hệ</label>
+                        <input type="email" id="email" required placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Nội dung tin nhắn</label>
+                        <textarea id="message" rows="4" required placeholder="Nhập nội dung..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-paper-plane"></i> Gửi Tin Nhắn
+                    </button>
+                    <div class="form-status" id="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <p>&copy; 2026 Nguyễn Văn A. Thiết kế & phát triển với <i class="fa-solid fa-heart text-red"></i> và Deploy trên Vercel.</p>
+            <a href="#hero" class="back-to-top" aria-label="Lên đầu trang"><i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
