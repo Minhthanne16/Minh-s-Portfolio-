@@ -1,147 +1,114 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Navbar Scroll Effect & Active Link Highlight
-    const navbar = document.getElementById('navbar');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('section');
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-
-        // Active link scroll spy
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (window.scrollY >= (sectionTop - 200)) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
-        });
-    });
-
-    // 2. Mobile Menu Hamburger Toggle
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('nav-menu');
-
-    if (hamburger && navMenu) {
-        hamburger.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            const icon = hamburger.querySelector('i');
-            if (navMenu.classList.contains('active')) {
-                icon.classList.replace('fa-bars', 'fa-xmark');
-            } else {
-                icon.classList.replace('fa-xmark', 'fa-bars');
-            }
-        });
-
-        // Close menu when clicking link
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-                hamburger.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
-            });
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!navbar.contains(e.target) && navMenu.classList.contains('active')) {
-                navMenu.classList.remove('active');
-                hamburger.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
-            }
-        });
-    }
-
-    // 3. Theme Toggle (Dark / Light Mode)
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const currentTheme = localStorage.getItem('theme') || 'dark';
-
-    document.documentElement.setAttribute('data-theme', currentTheme);
-
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            const nowTheme = document.documentElement.getAttribute('data-theme');
-            const targetTheme = nowTheme === 'dark' ? 'light' : 'dark';
-
-            document.documentElement.setAttribute('data-theme', targetTheme);
-            localStorage.setItem('theme', targetTheme);
-        });
-    }
-
-    // 4. Project Filters
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filterValue = btn.getAttribute('data-filter');
-
-            projectCards.forEach(card => {
-                const category = card.getAttribute('data-category');
-                if (filterValue === 'all' || filterValue === category) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
-    });
-
-    // 5. Copy Email to Clipboard
-    const copyEmailBtn = document.getElementById('copy-email-btn');
-    const emailText = document.getElementById('email-text');
-
-    if (copyEmailBtn && emailText) {
-        copyEmailBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(emailText.textContent.trim()).then(() => {
-                const originalContent = copyEmailBtn.innerHTML;
-                copyEmailBtn.innerHTML = '<i class="fa-solid fa-check"></i> Đã sao chép!';
-                copyEmailBtn.style.color = '#10b981';
-
-                setTimeout(() => {
-                    copyEmailBtn.innerHTML = originalContent;
-                    copyEmailBtn.style.color = '';
-                }, 2000);
-            });
-        });
-    }
-
-    // 6. Contact Form Simulation
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
-
-    if (contactForm && formStatus) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const originalBtnText = submitBtn.innerHTML;
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi...';
-
-            setTimeout(() => {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnText;
-                formStatus.style.color = '#10b981';
-                formStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> Cảm ơn bạn! Tin nhắn đã được gửi thành công.';
-                contactForm.reset();
-
-                setTimeout(() => {
-                    formStatus.innerHTML = '';
-                }, 4000);
-            }, 1200);
-        });
-    }
+// Project content and links are available without JavaScript.
+const root = document.documentElement;
+const themeToggle = document.querySelector("#theme-toggle");
+function updateThemeControl() {
+  const dark = root.dataset.theme === "dark";
+  themeToggle.setAttribute(
+    "aria-label",
+    `Chuyển sang giao diện ${dark ? "sáng" : "tối"}`,
+  );
+  themeToggle.setAttribute("aria-pressed", String(!dark));
+  themeToggle.querySelector("span").textContent = dark ? "☼" : "☾";
+  document.querySelector('meta[name="theme-color"]').content = dark
+    ? "#101411"
+    : "#f6f7f2";
+}
+updateThemeControl();
+themeToggle.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("theme", root.dataset.theme);
+  } catch {
+    /* Storage may be unavailable. */
+  }
+  updateThemeControl();
 });
+
+const menuButton = document.querySelector("#hamburger");
+const menu = document.querySelector("#nav-menu");
+const mobileQuery = window.matchMedia("(max-width: 600px)");
+function setMenu(open, restoreFocus = false) {
+  menu.classList.toggle("active", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+  if (restoreFocus) menuButton.focus();
+}
+menuButton.addEventListener("click", () =>
+  setMenu(menuButton.getAttribute("aria-expanded") !== "true"),
+);
+menu
+  .querySelectorAll("a")
+  .forEach((link) => link.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.classList.contains("active"))
+    setMenu(false, true);
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("#navbar")) setMenu(false);
+});
+document.addEventListener("focusin", (event) => {
+  if (!event.target.closest("#navbar")) setMenu(false);
+});
+mobileQuery.addEventListener("change", () => setMenu(false));
+
+const filters = [...document.querySelectorAll(".filter-btn")];
+const cards = [...document.querySelectorAll(".project-card")];
+filters.forEach((button) =>
+  button.addEventListener("click", () => {
+    filters.forEach((filter) => {
+      const active = filter === button;
+      filter.classList.toggle("active", active);
+      filter.setAttribute("aria-pressed", String(active));
+    });
+    let count = 0;
+    cards.forEach((card) => {
+      card.hidden =
+        button.dataset.filter !== "all" &&
+        card.dataset.category !== button.dataset.filter;
+      if (!card.hidden) count++;
+    });
+    document.querySelector("#filter-status").textContent =
+      `Hiển thị ${count} dự án`;
+  }),
+);
+
+if ("IntersectionObserver" in window) {
+  const navLinks = [...menu.querySelectorAll("a")];
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          const active = link.hash === `#${entry.target.id}`;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    },
+    { rootMargin: "-15% 0px -55% 0px", threshold: 0 },
+  );
+  document
+    .querySelectorAll("main section")
+    .forEach((section) => sectionObserver.observe(section));
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 },
+    );
+    document
+      .querySelectorAll(".section-heading, .skill-card, .about-copy")
+      .forEach((element) => {
+        element.classList.add("reveal-ready");
+        revealObserver.observe(element);
+      });
+  }
+}
+document.querySelector("#year").textContent = new Date().getFullYear();
